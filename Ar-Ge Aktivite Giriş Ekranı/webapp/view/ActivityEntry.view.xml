@@ -1,0 +1,359 @@
+<mvc:View
+    controllerName="tr.com.arge.aktivite.controller.ActivityEntry"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.f"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:mc="sap.suite.ui.microchart">
+    <Page id="_IDGenPage" title="{i18n>title}" class="sapUiNoContentPadding">
+        <content>
+            <tnt:ToolPage id="toolPage" sideExpanded="true">
+                <tnt:sideContent>
+                    <tnt:SideNavigation id="_IDGenSideNavigation" itemSelect="onSideNavSelect">
+                        <tnt:NavigationList id="_IDGenNavigationList">
+                            <tnt:NavigationListItem id="_IDGenNavigationListItem" text="Ana Sayfa" icon="sap-icon://home" key="home" />
+                            <tnt:NavigationListItem id="_IDGenNavigationListItem1" text="Aktivite Girişi" icon="sap-icon://activity-individual" key="activity" />
+                            <tnt:NavigationListItem id="_IDGenNavigationListItem2" text="Raporlar" icon="sap-icon://business-objects-experience" key="reports" />
+                            <tnt:NavigationListItem
+                                id="_IDGenNavigationListItem5"
+                                text="Projeler"
+                                icon="sap-icon://shield"
+                                key="admin"
+                                visible="{local>/user/isAdmin}" />
+                            <tnt:NavigationListItem id="_IDGenNavigationListItem4" text="Ayarlar" icon="sap-icon://action-settings" key="settings" />
+                        </tnt:NavigationList>
+                    </tnt:SideNavigation>
+                </tnt:sideContent>
+                <tnt:mainContents>
+                    
+                   <VBox
+    id="mainHome"
+    fitContainer="true"
+    class="sapUiSmallMargin"
+    justifyContent="Center"
+    alignItems="Center"
+    height="100%">
+    
+    <!-- Logo için HBox ekledik yatay ortalama için -->
+    <HBox id="_IDGenHBox2"
+        justifyContent="Center"
+        alignItems="Center"
+        width="100%">
+        <Image
+            id="companyLogo"
+            src="/test/img/inervo_logo2.png"
+            class="logo-initial-state sapUiMediumMarginBottom"/>
+    </HBox>
+
+    <!-- Hoş geldiniz yazısı -->
+    <Title
+        id="welcomeText"
+        text="Hoş geldiniz"
+        level="H2"
+        class="welcome-text-hidden"/>
+</VBox>
+                    <f:DynamicPage id="mainActivity" visible="false" class="sapUiNoContentPadding" fitContent="true" toggleHeaderOnTitleClick="false" stickySubheaderProvider="iconTabBar">
+                        <!-- Sayfa Başlığı -->
+                        <f:title>
+                            <f:DynamicPageTitle id="_IDGenDynamicPageTitle">
+                                <f:heading>
+                                    <Title id="_IDGenTitle7" text="Aktivite Girişi"/>
+                                </f:heading>
+                            </f:DynamicPageTitle>
+                        </f:title>
+
+                        <!-- Üst Kısım (Form) -->
+                        <f:header>
+                            <f:DynamicPageHeader id="_IDGenDynamicPageHeader1">
+                                <f:content>
+                                    <form:SimpleForm id="_IDGenSimpleForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="1" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="2" columnsM="1">
+                                        <Label id="_IDGenLabel" text="{i18n>project}" />
+                                        <Input id="_IDGenInput" value="{local>/form/projectDisplay}" showValueHelp="true"  valueHelpRequest="onOpenProjectDialog" placeholder="{i18n>projectPH}" width="100%" />
+                                        <Label id="_IDGenLabel1" text="{i18n>activityType}" />
+                                        <Input id="ticketInput" value="{local>/form/ticket}" showValueHelp="true" valueHelpRequest="onOpenTicketDialog" placeholder="{i18n>ticketPH}" width="100%" />
+                                        <Label id="_IDGenLabel2" text="{i18n>description}" />
+                                        <TextArea id="_IDGenTextArea" value="{path: 'local>/form/description'}" rows="4" placeholder="{i18n>descriptionPH}" />
+                                        <Label id="_IDGenLabel3" text="{i18n>date}" />
+                                        <DatePicker id="_IDGenDatePicker" value="{path: 'local>/form/date'}" displayFormat="long" valueFormat="yyyy-MM-dd"/>
+                                        <Label id="lblTime" text="Süre" />
+                                        <HBox id="_IDGenHBox3" width="100%" alignItems="Center">
+                                            <TimePicker id="tpStartTime" value="{local>/form/startTime}" valueFormat="HH:mm" displayFormat="HH:mm" change="onTimeChange" placeholder="Başlangıç" class="sapUiTinyMarginEnd"/>
+                                            <TimePicker id="tpEndTime" value="{local>/form/endTime}" valueFormat="HH:mm" displayFormat="HH:mm" change="onTimeChange" placeholder="Bitiş" class="sapUiTinyMarginEnd"/>
+                                            <Input id="inpTotalHours" value="{local>/form/hours}" change="onTotalHoursChange" description="saat" placeholder="Toplam" width="8rem"/>
+                                        </HBox>
+                                        <Toolbar id="_IDGenToolbar" design="Transparent">
+                                            <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                                            <!-- "Kaydı Güncelle" butonu. Sadece düzenleme modunda görünür. -->
+                                            <Button id="_IDGenButton1"
+                                                text="Kaydı Güncelle"
+                                                type="Emphasized"
+                                                press=".onUpdate"
+                                                visible="{local>/isEditMode}"
+                                                class="sapUiSmallMarginEnd" />
+                                            <!-- "Kaydet" butonu. Metni düzenleme moduna göre değişir. -->
+                                            <Button id="_IDGenButton2"
+                                                text="{= ${local>/isEditMode} ? 'Yeni Kayıt Olarak Ekle' : 'Kaydet'}"
+                                                type="Accept"
+                                                press=".onSave"
+                                                class="sapUiSmallMarginEnd" />
+                                            <Button id="_IDGenButton3" text="{i18n>reset}" press="onReset" type="Reject" />
+                                        </Toolbar>
+                                    </form:SimpleForm>
+                                </f:content>
+                            </f:DynamicPageHeader>
+                        </f:header>
+                        <!-- Alt Kısım (Tablo) -->
+                        <f:content>
+                            <Table id="idActivitiesTable" items="{path: 'local>/activitiesFiltered'}">
+                                <headerToolbar>
+                                    <OverflowToolbar id="_IDGenToolbar1">
+                                        <Title id="_IDGenTitle1" text="{i18n>activityList}" level="H5"/>
+                                        <ToolbarSpacer id="_IDGenToolbarSpacer6"/>
+                                        <SearchField liveChange="onActivitySearch" id="activitySearchField"
+                                            width="50%"
+                                            placeholder="Ara..." />
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column id="_IDGenColumn" width="12rem"><Text id="_IDGenText" text="{i18n>project}" /></Column>
+                                    <Column id="colTicket"><Text id="_IDGenText1" text="{i18n>activityType}" /></Column>
+                                    <Column id="_IDGenColumn2"><Text id="_IDGenText2" text="{i18n>description}" /></Column>
+                                    <Column id="_IDGenColumn3" hAlign="Center"><Text id="_IDGenText3" text="{i18n>date}" /></Column>
+                                    <Column id="_IDGenColumn4" hAlign="End"><Text id="_IDGenText4" text="{i18n>hours}" /></Column>
+                                    <Column id="colActions" hAlign="Center" width="6rem"><Text id="_IDGenText10" text="İşlemler" /></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem id="_IDGenColumnListItem">
+                                        <!-- Sütunlar local modelinden gelen alan adlarına bağlanıyor (project, project_name, ticket, description, datum, total_time) -->
+                                        <!-- Proje ve Alt Proje için VBox kullanarak iki satır oluşturuyoruz -->
+                                        <VBox id="_IDGenVBox8">                                            
+                                            <Text id="_IDGenFormattedText1" text="{local>project}" />
+                                            <Text id="_IDGenFormattedText2" text="{local>project_name}" />
+                                        </VBox>                                        
+                                        <!-- Sadece "İlgili Görev/Talep" alanında vurgulama yap -->
+                                        <FormattedText id="_IDGenFormattedText3" htmlText="{parts: [{path: 'local>ticket'}, {path: 'local>/searchQuery'}], formatter: '.formatter.highlightText'}" />
+                                        <Text id="_IDGenFormattedText4" text="{local>description}" />
+                                        <!-- Tarih: dd.MM.yyyy olarak göster -->
+                                        <Text id="_IDGenText6" text="{path: 'local>datum', formatter: '.formatter.formatDate'}" />
+                                        <!-- Süre: örn. "1 Saat 15 dakika" -->
+                                        <Text id="_IDGenFormattedText5" text="{path: 'local>total_time', formatter: '.formatter.formatDuration'}" />
+
+                                        <!-- İşlem Butonları -->
+                                        <HBox id="_IDGenHBox4" justifyContent="Center" alignItems="Center">
+                                            <Button id="_IDGenButton28" icon="sap-icon://edit" type="Transparent" press="onEditActivity" tooltip="Düzenle"/>
+                                            <Button id="_IDGenButton31" icon="sap-icon://delete" type="Transparent" press="onDeleteActivity" tooltip="Sil"/>
+                                        </HBox>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </f:content>
+                    </f:DynamicPage>
+                    <!-- Dialoglar sayfa yapısının dışında kalmalı -->
+                    <Dialog id="ticketDialog" title="{i18n>activityType}">
+                        <List id="ticketList" mode="SingleSelectMaster" items="{local>/tickets}" selectionChange="onTicketSelect">
+                            <StandardListItem id="_IDGenStandardListItem2" title="{local>title}" description="{local>id}" />
+                        </List>
+                        <endButton>
+                            <Button id="_IDGenButton10" text="Kapat" press="onTicketDialogClose" />
+                        </endButton>
+                    </Dialog>
+                    <f:DynamicPage id="mainReports" visible="false" class="sapUiNoContentPadding" fitContent="true" toggleHeaderOnTitleClick="false">
+                        <f:title>
+                            <f:DynamicPageTitle id="_IDGenDynamicPageTitle1">
+                                <f:heading>
+                                    <Title id="_IDGenTitle" text="Aktivite Raporları"/>
+                                </f:heading>
+                            </f:DynamicPageTitle>
+                        </f:title>
+                        <f:header>
+                            <f:DynamicPageHeader id="_IDGenDynamicPageHeader">
+                                <f:content>
+                                    <Panel id="_IDGenPanel" headerText="Filtreleme Kriterleri" expandable="true" expanded="true" class="sapUiNoContentPadding">
+                                        <form:SimpleForm id="_IDGenSimpleForm1" editable="true" layout="ResponsiveGridLayout">
+                                            <Label id="_IDGenLabel5" text="Tarih Aralığı"/>
+                                            <DateRangeSelection id="reportDateRange" displayFormat="dd.MM.yyyy"/>
+                                            <Label id="_IDGenLabel6" text="Projeler"/>
+                                            <MultiComboBox id="reportProjectComboBox" placeholder="Tüm Projeler" showSelectAll="true" items="{path: 'local>/reportProjects'}">
+                                                <core:Item id="_IDGenItem" key="{local>display}" text="{local>display}"/>
+                                            </MultiComboBox>
+                                            <Label id="_IDGenLabel7" text="Personel"/>
+                                            <MultiComboBox id="reportUserComboBox" placeholder="Tüm Personeller" showSelectAll="true" items="{path: 'local>/users'}">
+                                                <core:Item id="_IDGenItem1" key="{local>name}" text="{local>name}"/>
+                                            </MultiComboBox>
+                                            <Label id="_IDGenLabel8"/>
+                                            <Button id="_IDGenButton" text="Raporu Getir" type="Emphasized" press="onGetReport"/>
+                                        </form:SimpleForm>
+                                    </Panel>
+                                </f:content>
+                            </f:DynamicPageHeader>
+                        </f:header>
+                        <f:content>
+                            <Table id="reportResultsTable" items="{path: 'local>/reportData'}" noDataText="Lütfen filtreleme yapıp 'Raporu Getir' butonuna basınız.">
+                                <headerToolbar>
+                                    <Toolbar id="_IDGenToolbar5">
+                                        <Title id="_IDGenTitle2" text="Rapor Sonuçları"/>
+                                    </Toolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column id="_IDGenColumn1"><Text id="_IDGenText5" text="Personel"/></Column>
+                                    <Column id="_IDGenColumn5"><Text id="_IDGenText9" text="Proje"/></Column>
+                                    <Column id="_IDGenColumn6"><Text id="_IDGenText11" text="Görev/Talep"/></Column>
+                                    <Column id="_IDGenColumn7" hAlign="Center"><Text id="_IDGenText12" text="Tarih"/></Column>
+                                    <Column id="_IDGenColumn8" hAlign="End"><Text id="_IDGenText13" text="Süre"/></Column>
+                                    <Column id="reportActionsColumn" hAlign="Center" width="8rem" visible="{local>/user/isAdmin}"><Text id="_IDGenText_Actions" text="İşlemler"/></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem id="_IDGenColumnListItem1" type="Navigation" press="onReportItemPress">
+                                        <cells>
+                                            <Text id="_IDGenText14" text="{local>pers_name}"/>
+                                            <Text id="_IDGenText15" text="{= ${local>project_name} ? ${local>project} + ' / ' + ${local>project_name} : ${local>project} }"/>
+                                            <Text id="_IDGenText16" text="{local>ticket}"/>
+                                            <Text id="_IDGenText17" text="{path: 'local>datum', formatter: '.formatter.formatDate'}"/>
+                                            <Text id="_IDGenText18" text="{path: 'local>total_time', formatter: '.formatter.formatDuration'}"/>
+                                            <!-- Admin İşlemler Sütunu -->
+                                            <HBox id="reportActionsBox" justifyContent="Center" alignItems="Center" visible="{local>/user/isAdmin}">
+                                                <Button id="reportEditBtn" icon="sap-icon://edit" type="Transparent" press="onReportEditActivity" tooltip="Düzenle"/>
+                                                <Button id="reportDeleteBtn" icon="sap-icon://delete" type="Transparent" press="onReportDeleteActivity" tooltip="Sil"/>
+                                            </HBox>
+                                        </cells>
+                                        <!-- Açılır detay -->
+                                        <cells>
+                                            <VBox id="detailVBox" class="sapUiSmallMargin" visible="false">
+                                                <form:SimpleForm id="_IDGenSimpleForm3" layout="ResponsiveGridLayout" editable="false">
+                                                    <Label id="_IDGenLabel114" text="Açıklama"/>
+                                                    <Text id="_IDGenText19" text="{local>description}"/>
+                                                    <Label id="_IDGenLabel15" text="Başlangıç Saati"/>
+                                                    <Text id="_IDGenText20" text="{local>start_time}"/>
+                                                    <Label id="_IDGenLabel17" text="Bitiş Saati"/>
+                                                    <Text id="_IDGenText21" text="{local>end_time}"/>
+                                                </form:SimpleForm>
+                                            </VBox>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </f:content>
+                    </f:DynamicPage>
+                    <VBox id="mainAdmin" fitContainer="true" width="100%" visible="false">
+                        <VBox id="_IDGenVBox" width="100%">
+                            <Toolbar id="_IDGenToolbar2">
+                                <Title id="_IDGenTitle3" text="Proje Ağacı" level="H5"/>
+                                <ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+                                <Button id="_IDGenButton7" icon="sap-icon://add" text="Proje" press="onAdminAddProject"/>
+                                <Button id="_IDGenButton8" icon="sap-icon://add-product" text="Alt Görev" press="onAdminAddTask" enabled="false"/>
+                                <Button id="btnEditNode" icon="sap-icon://edit" text="Değiştir" press="onAdminEditNode"/>
+                                <Button id="btnAssignUser" icon="sap-icon://add-employee" text="Kullanıcı Ata" press="onOpenAssignUserDialog"/>
+                                <Button id="_IDGenButton9" icon="sap-icon://delete" text="Sil" type="Negative" press="onAdminDeleteNode"/>
+                            </Toolbar>
+                            <Tree id="adminProjectTreeInline" mode="SingleSelectMaster" includeItemInSelection="true" items="{ path: 'local>/projectTree', parameters: { arrayNames: ['children'] } }" selectionChange="onAdminTreeSelect">
+                                <StandardTreeItem id="_IDGenStandardTreeItem1" title="{local>display}" />
+                            </Tree>
+                        </VBox>
+                        <Dialog id="dlgAddProjectAdminInline" title="Proje Ekle" contentWidth="28rem">
+                            <VBox id="_IDGenVBox2" class="sapUiSmallMargin" width="20rem">
+                                <Label id="_IDGenLabel9" text="Ad"/>
+                                <Input id="inpProjNameAdminInline"/>
+                            </VBox>
+                            <beginButton>
+                                <Button id="_IDGenButton11" text="Kaydet" press="onAdminConfirmAddProject"/>
+                            </beginButton>
+                            <endButton>
+                                <Button id="_IDGenButton12" text="Kapat" press="onAdminCloseAddProject"/>
+                            </endButton>
+                        </Dialog>
+                        <Dialog id="dlgAddTaskAdminInline" title="Alt Görev Ekle" contentWidth="28rem">
+                            <VBox id="_IDGenVBox3" class="sapUiSmallMargin" width="20rem">
+                                <Label id="_IDGenLabel10" text="Ad"/>
+                                <Input id="inpTaskNameAdminInline"/>
+                                <Text id="_IDGenText7" text="Seçili düğümün altına eklenir"/>
+                            </VBox>
+                            <beginButton>
+                                <Button id="_IDGenButton13" text="Kaydet" press="onAdminConfirmAddTask"/>
+                            </beginButton>
+                            <endButton>
+                                <Button id="_IDGenButton14" text="Kapat" press="onAdminCloseAddTask"/>
+                            </endButton>
+                        </Dialog>
+                        <Dialog id="dlgEditNode" title="İsim Değiştir" contentWidth="28rem">
+                            <VBox id="_IDGenVBox4" class="sapUiSmallMargin" width="20rem">
+                                <Label id="_IDGenLabel21" text="Yeni Ad"/>
+                                <Input id="inpNodeNameEdit"/>
+                            </VBox>
+                            <beginButton>
+                                <Button id="_IDGenButton25" text="Kaydet" type="Emphasized" press="onAdminConfirmEditNode"/>
+                            </beginButton>
+                            <endButton>
+                                <Button id="_IDGenButton18" text="Kapat" press="onAdminCloseEditNode"/>
+                            </endButton>
+                        </Dialog>
+                        <Dialog id="dlgAssignUser" title="Kullanıcı Ata" contentWidth="30rem">
+                            <List id="userAssignListInline"
+                                  mode="MultiSelect"
+                                  includeItemInSelection="true"
+                                  items="{path: 'local>/users'}">
+                                <StandardListItem id="_IDGenStandardListItem1" title="{local>name}"  icon="sap-icon://employee" />
+                            </List>
+                            <beginButton>
+                                <Button id="_IDGenButton16" text="Kaydet" type="Emphasized" press="onAdminSaveAssignments"/>
+                            </beginButton>
+                            <endButton>
+                                <Button id="_IDGenButton17" text="Kapat" press="onCloseAssignUserDialog"/>
+                            </endButton>
+                        </Dialog>
+                    </VBox>
+
+
+                    <VBox id="mainSettings" fitContainer="true" class="sapUiSmallMargin" visible="false">
+                        <Title id="_IDGenTitle5" text="Uygulama Ayarları" titleStyle="H3" class="sapUiMediumMarginBottom"/>
+                        <Panel id="_IDGenPanel1" headerText="Genel Ayarlar" class="sapUiMediumMarginBottom">
+                            <form:SimpleForm id="_IDGenSimpleForm2" layout="ResponsiveGridLayout" editable="true">
+                                <Label id="_IDGenLabel11" text="Tema Seçimi"/>
+                                <SegmentedButton id="_IDGenSegmentedButton" selectionChange="onThemeSegmentedChange" selectedKey="{local>/settings/theme}">
+                                    <items>
+                                        <SegmentedButtonItem id="_IDGenSegmentedButtonItem" text="Açık" icon="sap-icon://lightbulb" key="light"/>
+                                        <SegmentedButtonItem id="_IDGenSegmentedButtonItem1" text="Koyu" icon="sap-icon://palette" key="dark"/>
+                                    </items>
+                                </SegmentedButton>
+
+                                <Label id="_IDGenLabel12" text="Varsayılan Aktivite Türü"/>
+                                <Select id="_IDGenSelect1">
+                                    <core:Item id="_IDGenItem4" key="tasarim" text="{i18n>typeDesign}" />
+                                    <core:Item id="_IDGenItem5" key="gelistirme" text="{i18n>typeDev}" />
+                                    <core:Item id="_IDGenItem6" key="test" text="{i18n>typeTest}" />
+                                    <core:Item id="_IDGenItem7" key="dok" text="{i18n>typeDoc}" />
+                                </Select>
+                            </form:SimpleForm>
+                        </Panel>
+
+                         <Panel id="_IDGenPanel2" headerText="Bildirim Ayarları" class="sapUiMediumMarginBottom">
+                            <HBox id="_IDGenHBox1" alignItems="Center">
+                                <Label id="_IDGenLabel13" text="Yeni görev atandığında e-posta gönder" class="sapUiSmallMarginEnd"/>
+                                <Switch id="_IDGenSwitch" state="true"/>
+                            </HBox>
+                         </Panel>
+
+                         <Button id="_IDGenButton15" text="Ayarları Kaydet" type="Emphasized"/>
+                    </VBox>
+
+                    <!-- YETKİSİZ ERİŞİM EKRANI -->
+                    <VBox
+                        id="mainUnauthorized"
+                        fitContainer="true"
+                        class="sapUiSmallMargin"
+                        justifyContent="Center"
+                        alignItems="Center"
+                        visible="false"
+                        height="100%">
+                        <core:Icon id="_IDGenIcon1" src="sap-icon://locked" size="3rem" class="sapUiSmallMarginBottom"/>
+                        <Title id="_IDGenTitle8" text="Erişim Yetkiniz Yok" level="H2" class="sapUiSmallMarginBottom"/>
+                        <Text id="_IDGenText22" text="Bu alanı görüntülemek için yönetici yetkilerine sahip olmanız gerekmektedir."/>
+                    </VBox>
+                </tnt:mainContents>
+            </tnt:ToolPage>
+        </content>
+    </Page>
+</mvc:View>

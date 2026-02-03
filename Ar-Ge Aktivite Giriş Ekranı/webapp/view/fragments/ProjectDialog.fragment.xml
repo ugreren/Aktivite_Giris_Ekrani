@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog
+        id="projectDialog"
+        title="Proje Seç"
+        stretchOnPhone="false"
+        contentWidth="36rem"
+        contentHeight="40vh">
+        <content>
+            <SearchField id="projectSearchField" width="100%"  liveChange="onProjectSearch" placeholder="Ara..." />
+            <Tree id="projectTree" items="{ path: 'local>/projectDialogTreeFiltered', parameters: { arrayNames: ['children'] } }" mode="SingleSelectMaster" itemPress="onProjectTreeItemPress" selectionChange="onProjectTreeSelectionChange" showNoData="true">
+                <StandardTreeItem id="_IDGenStandardTreeItem3" title="{local>display}" />
+            </Tree>
+        </content>
+        <beginButton>
+            <Button id="_IDGenButton4" text="Seç" press="onProjectTreeConfirm" />
+        </beginButton>
+        <endButton>
+            <Button id="_IDGenButton5" text="Kapat" press="onProjectDialogClose" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
