@@ -1,0 +1,7 @@
+<mvc:View
+    controllerName="tr.com.arge.aktivite.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <App id="idAppControl" />
+</mvc:View>
+

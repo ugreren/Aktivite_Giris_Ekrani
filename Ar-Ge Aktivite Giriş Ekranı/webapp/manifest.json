@@ -1,0 +1,127 @@
+{
+  "_version": "1.55.0",
+  "sap.app": {
+    "id": "tr.com.arge.aktivite",
+    "type": "application",
+    "title": "Ar-Ge Aktivite Girişi",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.1.0"
+    },
+    "sourceTemplate": {
+      "id": "@sap/ux-app-migrator:freestyle",
+      "version": "1.18.0",
+      "toolsId": "466aad14-168c-4da9-ad13-af663db8a4ab"
+    },
+            "dataSources": {
+            "mainService": {
+                "uri": "/sap/opu/odata/SAP/ZACT_FIORI_SRV_02/",
+                "type": "OData",
+                "settings": {
+                  "annotations": [],
+                    "odataVersion": "2.0",
+                    "localUri": "localService/mainService/metadata.xml"
+                }
+            }
+        }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,              
+        "rootView": {
+      "viewName": "tr.com.arge.aktivite.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {},
+        "sap.ui.layout": {},
+        "sap.ui.comp": {},
+        "sap.tnt": {},
+        "sap.f": {},
+        "sap.viz": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "local": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "preload": true
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "tr.com.arge.aktivite.i18n.i18n"
+          
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultCountMode": "Inline",
+          "useBatch": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        { "uri": "css/style.css" }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewPath": "tr.com.arge.aktivite.view",
+        "controlId": "idAppControl",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "home",
+          "pattern": "",
+          "target": "activityEntry"
+        },
+        {
+          "name": "admin",
+          "pattern": "admin",
+          "target": "admin"
+        }
+      ],
+      "targets": {
+        "activityEntry": {
+          "viewName": "ActivityEntry",
+          "viewType": "XML"
+        },
+        "admin": {
+          "viewName": "Admin",
+          "viewType": "XML"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+/* INERVO Yazısı için Animasyon */
+.company-title-animation {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s ease-out forwards;
+    animation-delay: 0.3s; /* Animasyonun başlaması için küçük bir gecikme */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logonun başlangıçtaki boyutu */
+.logo-initial-state {
+    width: 800px; /* Başlangıç genişliği */
+    height: auto; /* En-boy oranını koru */
+    transition: width 1.5s ease-in-out, transform 1.5s ease-in-out; /* Animasyonun yumuşak geçişini sağlar */
+}
+
+/* Logonun animasyon sonrası alacağı stil */
+.logo-final-state {
+        display: block;      /* Image’in block olmasını sağlar */
+    margin: 0 auto; 
+    width: 70%; /* Genişliği %40'a düşür */
+    transform: translateY(-50%); /* Yukarı doğru kaydır */
+}
+
+/* Hoş geldiniz yazısının başlangıçta gizli ve opak olmamasını sağlar */
+.welcome-text-hidden {
+    opacity: 0;
+    transition: opacity 1s ease-in; /* Yavaşça görünür olması için geçiş efekti */
+}
+
+/* Hoş geldiniz yazısını görünür yapan sınıf */
+.welcome-text-visible {
+    opacity: 1;
+}
+
+.welcome-text-hidden {
+    opacity: 0;
+    transition: opacity 1s ease-in, font-size 1s ease-in; /* Opaklık ve boyut geçişi */
+    font-size: 0; /* Başlangıçta görünmez boyut */
+    text-align: center; /* Ortalanmış yazı */
+}
+
+/* Hoş geldiniz yazısını görünür yapan sınıf */
+.welcome-text-visible {
+    opacity: 1;
+    font-size: 2rem; /* Animasyon sonrası okunaklı boyut */
+    font-weight: 600; /* Kalın yazı */
+    color: rgb(27, 125, 236);
+    transition: opacity 1s ease-in, font-size 1s ease-in; /* Yumuşak geçiş */
+}
